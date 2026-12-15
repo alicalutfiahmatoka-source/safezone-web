@@ -1,0 +1,8 @@
+uploads/*
+!uploads/.htaccess
+!uploads/reports/
+uploads/reports/*
+!uploads/reports/.htaccess
+!uploads/comments/
+uploads/comments/*
+!uploads/comments/.htaccess
