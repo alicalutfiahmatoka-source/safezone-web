@@ -1,11 +1,13 @@
 <?php
 
-$host = 'localhost';
-$database = 'safezone_db';
-$username = 'root';
-$password = '';
+$host = getenv('DB_HOST') ?: 'localhost';
+$database = getenv('DB_NAME') ?: 'safezone_db';
+$username = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASSWORD') ?: '';
 
-$dsn = "mysql:host={$host};dbname={$database};charset=utf8mb4";
+$port = getenv('DB_PORT') ?: '3306';
+
+$dsn = "mysql:host={$host};port={$port};dbname={$database};charset=utf8mb4";
 
 try {
     $pdo = new PDO($dsn, $username, $password, [
